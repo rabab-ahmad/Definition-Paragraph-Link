@@ -1,0 +1,1157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Definition Paragraphs – Courage</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,400&family=Source+Serif+4:ital,wght@0,300;0,400;0,600;1,300&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  /* ── Reset & variables ───────────────────────────────────────────── */
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --ink:      #1a1412;
+    --parchment:#faf7f2;
+    --cream:    #f2ece0;
+    --gold:     #c8860a;
+    --gold-lt:  #f0c96a;
+    --rust:     #8b3a2a;
+    --teal:     #1d6b6b;
+    --teal-lt:  #e8f4f4;
+    --purple:   #4a3080;
+    --purple-lt:#ede9f8;
+    --green:    #2d6a3f;
+    --green-lt: #e8f5ec;
+    --muted:    #7a6e62;
+    --border:   #ddd5c4;
+    --shadow:   0 4px 24px rgba(26,20,18,.10);
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Source Serif 4', Georgia, serif;
+    background: var(--parchment);
+    color: var(--ink);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* ── Header ──────────────────────────────────────────────────────── */
+  header {
+    background: var(--ink);
+    color: #fff;
+    padding: 2.5rem 2rem 2rem;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  header::before {
+    content:'';
+    position:absolute; inset:0;
+    background: repeating-linear-gradient(
+      45deg,
+      transparent 0 18px,
+      rgba(200,134,10,.07) 18px 19px
+    );
+  }
+  header .badge {
+    display: inline-block;
+    font-family: 'DM Mono', monospace;
+    font-size: .72rem;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    background: var(--gold);
+    color: var(--ink);
+    padding: .28rem .9rem;
+    border-radius: 2px;
+    margin-bottom: 1rem;
+  }
+  header h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 5vw, 3.2rem);
+    letter-spacing: -.01em;
+    line-height: 1.1;
+    position: relative;
+  }
+  header p {
+    font-size: 1.05rem;
+    color: #c8bfb3;
+    margin-top: .7rem;
+    font-style: italic;
+    position: relative;
+  }
+
+  /* ── Nav pills ───────────────────────────────────────────────────── */
+  .nav-strip {
+    background: var(--cream);
+    border-bottom: 1px solid var(--border);
+    padding: .6rem 1.5rem;
+    display: flex;
+    gap: .5rem;
+    flex-wrap: wrap;
+    justify-content: center;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 8px rgba(0,0,0,.06);
+  }
+  .nav-strip a {
+    font-family: 'DM Mono', monospace;
+    font-size: .74rem;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+    color: var(--muted);
+    text-decoration: none;
+    padding: .35rem .85rem;
+    border-radius: 20px;
+    border: 1px solid var(--border);
+    transition: all .2s;
+  }
+  .nav-strip a:hover, .nav-strip a.active {
+    background: var(--ink);
+    color: #fff;
+    border-color: var(--ink);
+  }
+
+  /* ── Main layout ─────────────────────────────────────────────────── */
+  main { max-width: 900px; margin: 0 auto; padding: 2.5rem 1.5rem 5rem; }
+
+  section { margin-bottom: 3.5rem; }
+  section:last-child { margin-bottom: 0; }
+
+  .section-label {
+    font-family: 'DM Mono', monospace;
+    font-size: .7rem;
+    letter-spacing: .18em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: .5rem;
+  }
+  h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.75rem;
+    margin-bottom: 1.2rem;
+    color: var(--ink);
+  }
+  p { line-height: 1.8; margin-bottom: 1rem; font-size: 1.02rem; }
+  p:last-child { margin-bottom: 0; }
+
+  /* ── Info box ────────────────────────────────────────────────────── */
+  .info-box {
+    border-left: 4px solid var(--gold);
+    background: #fff;
+    padding: 1.1rem 1.4rem;
+    border-radius: 0 8px 8px 0;
+    margin-bottom: 1.2rem;
+    box-shadow: var(--shadow);
+    font-size: .97rem;
+    line-height: 1.75;
+  }
+  .info-box strong { color: var(--gold); }
+
+  /* ── The annotated paragraph ─────────────────────────────────────── */
+  .paragraph-card {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 2rem 2.2rem;
+    box-shadow: var(--shadow);
+    position: relative;
+    font-size: 1.01rem;
+    line-height: 1.9;
+  }
+  .paragraph-card h3 {
+    font-family: 'Playfair Display', serif;
+    text-align: center;
+    font-size: 1.3rem;
+    margin-bottom: 1.2rem;
+    color: var(--ink);
+  }
+
+  /* Sentence spans */
+  .sent {
+    cursor: pointer;
+    border-radius: 3px;
+    padding: 1px 2px;
+    transition: background .18s, box-shadow .18s;
+    position: relative;
+  }
+  .sent:hover { box-shadow: 0 0 0 2px currentColor; }
+  .sent.topic    { background: rgba(200,134,10,.15); color: #7a5000; }
+  .sent.support  { background: rgba(29,107,107,.10); color: #134848; }
+  .sent.example  { background: rgba(45,106,63,.10);  color: #1a4228; }
+  .sent.conclude { background: rgba(139,58,42,.10);  color: #5c1f12; }
+  .sent.word-orig{ background: rgba(74,48,128,.10);  color: #2c1a60; }
+
+  .sent.active.topic    { background: rgba(200,134,10,.30); }
+  .sent.active.support  { background: rgba(29,107,107,.25); }
+  .sent.active.example  { background: rgba(45,106,63,.25);  }
+  .sent.active.conclude { background: rgba(139,58,42,.25);  }
+  .sent.active.word-orig{ background: rgba(74,48,128,.25);  }
+
+  /* Tooltip popup */
+  .tooltip-box {
+    display: none;
+    position: fixed;
+    z-index: 500;
+    max-width: 340px;
+    background: var(--ink);
+    color: #f0ebe3;
+    border-radius: 8px;
+    padding: 1rem 1.2rem;
+    font-size: .9rem;
+    line-height: 1.6;
+    box-shadow: 0 8px 32px rgba(0,0,0,.3);
+    pointer-events: none;
+  }
+  .tooltip-box .tt-role {
+    font-family: 'DM Mono', monospace;
+    font-size: .68rem;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    margin-bottom: .4rem;
+  }
+  .tooltip-box.topic    .tt-role { color: var(--gold-lt); }
+  .tooltip-box.support  .tt-role { color: #7de8e8; }
+  .tooltip-box.example  .tt-role { color: #8de8a8; }
+  .tooltip-box.conclude .tt-role { color: #f0a090; }
+  .tooltip-box.word-orig .tt-role { color: #c8b8f0; }
+
+  /* Legend */
+  .legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .5rem .9rem;
+    margin-bottom: 1.2rem;
+  }
+  .legend-item {
+    display: flex;
+    align-items: center;
+    gap: .45rem;
+    font-size: .88rem;
+    cursor: pointer;
+    padding: .28rem .7rem;
+    border-radius: 20px;
+    border: 1.5px solid transparent;
+    transition: border-color .18s;
+    user-select: none;
+  }
+  .legend-item:hover { border-color: var(--border); }
+  .legend-item.selected { border-color: var(--ink); }
+  .legend-dot {
+    width: 12px; height: 12px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+  .dot-topic    { background: rgba(200,134,10,.6); }
+  .dot-support  { background: rgba(29,107,107,.5); }
+  .dot-example  { background: rgba(45,106,63,.5); }
+  .dot-conclude { background: rgba(139,58,42,.5); }
+  .dot-word-orig{ background: rgba(74,48,128,.5); }
+
+  /* ── Structure breakdown ─────────────────────────────────────────── */
+  .structure-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1rem;
+    margin-top: 1rem;
+  }
+  .struct-card {
+    background: #fff;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    padding: 1.1rem 1.2rem;
+    box-shadow: var(--shadow);
+  }
+  .struct-card .s-label {
+    font-family: 'DM Mono', monospace;
+    font-size: .68rem;
+    letter-spacing: .13em;
+    text-transform: uppercase;
+    margin-bottom: .45rem;
+  }
+  .struct-card .s-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.05rem;
+    margin-bottom: .4rem;
+  }
+  .struct-card p { font-size: .9rem; color: var(--muted); line-height: 1.6; }
+  .struct-card.topic    .s-label { color: var(--gold); }
+  .struct-card.support  .s-label { color: var(--teal); }
+  .struct-card.example  .s-label { color: var(--green); }
+  .struct-card.conclude .s-label { color: var(--rust); }
+
+  /* ── Topic sentence formula ──────────────────────────────────────── */
+  .formula {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .5rem;
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 1.2rem 1.4rem;
+    margin: 1rem 0;
+    box-shadow: var(--shadow);
+    font-size: .95rem;
+  }
+  .formula .pill {
+    padding: .3rem .85rem;
+    border-radius: 20px;
+    font-weight: 600;
+    font-size: .88rem;
+  }
+  .pill-term  { background: rgba(200,134,10,.18); color: #7a5000; }
+  .pill-cat   { background: rgba(29,107,107,.15); color: #134848; }
+  .pill-dist  { background: rgba(45,106,63,.15);  color: #1a4228; }
+  .formula .plus { color: var(--muted); font-size: 1.2rem; font-weight: 300; }
+  .formula .arrow { color: var(--gold); font-size: 1.3rem; }
+
+  .formula-example {
+    background: var(--cream);
+    border-left: 3px solid var(--gold);
+    padding: .8rem 1.1rem;
+    border-radius: 0 6px 6px 0;
+    font-size: .95rem;
+    margin-top: .5rem;
+    line-height: 1.7;
+  }
+  .formula-example em { font-style: italic; color: var(--teal); }
+
+  /* ── Quiz section ────────────────────────────────────────────────── */
+  .quiz-block {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 1.6rem 1.8rem;
+    margin-bottom: 1.5rem;
+    box-shadow: var(--shadow);
+  }
+  .quiz-block .q-num {
+    font-family: 'DM Mono', monospace;
+    font-size: .72rem;
+    letter-spacing: .1em;
+    color: var(--muted);
+    margin-bottom: .5rem;
+  }
+  .quiz-block .q-text {
+    font-size: 1rem;
+    font-weight: 600;
+    margin-bottom: 1rem;
+    line-height: 1.5;
+  }
+  .options { display: flex; flex-direction: column; gap: .55rem; }
+  .opt-btn {
+    text-align: left;
+    background: var(--parchment);
+    border: 1.5px solid var(--border);
+    border-radius: 6px;
+    padding: .65rem 1rem;
+    font-family: 'Source Serif 4', serif;
+    font-size: .95rem;
+    cursor: pointer;
+    transition: border-color .18s, background .18s;
+    color: var(--ink);
+    line-height: 1.5;
+  }
+  .opt-btn:hover:not(:disabled) {
+    border-color: var(--gold);
+    background: #fff;
+  }
+  .opt-btn.correct {
+    background: var(--green-lt);
+    border-color: var(--green);
+    color: var(--green);
+  }
+  .opt-btn.wrong {
+    background: #fdecea;
+    border-color: var(--rust);
+    color: var(--rust);
+  }
+  .opt-btn:disabled { cursor: default; }
+  .feedback {
+    display: none;
+    margin-top: .9rem;
+    padding: .8rem 1rem;
+    border-radius: 6px;
+    font-size: .92rem;
+    line-height: 1.6;
+  }
+  .feedback.show { display: block; }
+  .feedback.correct { background: var(--green-lt); color: var(--green); border-left: 3px solid var(--green); }
+  .feedback.wrong   { background: #fdecea; color: var(--rust); border-left: 3px solid var(--rust); }
+
+  /* Score bar */
+  .score-display {
+    text-align: center;
+    padding: 1.5rem;
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    box-shadow: var(--shadow);
+    display: none;
+  }
+  .score-display .score-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 3rem;
+    color: var(--gold);
+  }
+  .score-display p { color: var(--muted); font-size: .95rem; margin-top: .3rem; }
+  .reset-btn {
+    margin-top: 1rem;
+    background: var(--ink);
+    color: #fff;
+    border: none;
+    padding: .6rem 1.6rem;
+    border-radius: 4px;
+    font-family: 'DM Mono', monospace;
+    font-size: .8rem;
+    letter-spacing: .08em;
+    cursor: pointer;
+    transition: opacity .2s;
+  }
+  .reset-btn:hover { opacity: .8; }
+
+  /* ── Vocabulary table ────────────────────────────────────────────── */
+  .vocab-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: .9rem;
+    margin-top: 1rem;
+  }
+  .vocab-card {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 1rem 1.1rem;
+    box-shadow: var(--shadow);
+    cursor: pointer;
+    transition: transform .15s, box-shadow .15s;
+    position: relative;
+    min-height: 90px;
+  }
+  .vocab-card:hover { transform: translateY(-2px); box-shadow: 0 8px 28px rgba(0,0,0,.12); }
+  .vocab-card .vc-front, .vocab-card .vc-back { transition: opacity .3s; }
+  .vocab-card .vc-back {
+    display: none;
+    font-size: .9rem;
+    color: var(--muted);
+    line-height: 1.6;
+    margin-top: .35rem;
+  }
+  .vocab-card.flipped .vc-back { display: block; }
+  .vocab-card .vc-word {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    color: var(--ink);
+  }
+  .vocab-card .vc-pos {
+    font-family: 'DM Mono', monospace;
+    font-size: .68rem;
+    letter-spacing: .1em;
+    color: var(--gold);
+    text-transform: uppercase;
+  }
+  .vocab-card .flip-hint {
+    font-size: .72rem;
+    color: var(--border);
+    font-family: 'DM Mono', monospace;
+    margin-top: .5rem;
+  }
+  .vocab-card.flipped .flip-hint { display: none; }
+
+  /* ── Writing task ────────────────────────────────────────────────── */
+  .writing-box {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 1.6rem 1.8rem;
+    box-shadow: var(--shadow);
+  }
+  .writing-box textarea {
+    width: 100%;
+    min-height: 140px;
+    font-family: 'Source Serif 4', serif;
+    font-size: .97rem;
+    line-height: 1.8;
+    border: 1.5px solid var(--border);
+    border-radius: 6px;
+    padding: .8rem 1rem;
+    background: var(--parchment);
+    color: var(--ink);
+    resize: vertical;
+    margin-top: .8rem;
+    transition: border-color .2s;
+  }
+  .writing-box textarea:focus { outline: none; border-color: var(--gold); }
+  .check-btn {
+    margin-top: .8rem;
+    background: var(--gold);
+    color: var(--ink);
+    border: none;
+    padding: .6rem 1.5rem;
+    border-radius: 4px;
+    font-family: 'DM Mono', monospace;
+    font-size: .8rem;
+    letter-spacing: .08em;
+    cursor: pointer;
+    font-weight: 500;
+    transition: opacity .2s;
+  }
+  .check-btn:hover { opacity: .85; }
+  .checklist {
+    margin-top: 1rem;
+    display: none;
+  }
+  .checklist.show { display: block; }
+  .check-item {
+    display: flex;
+    align-items: flex-start;
+    gap: .6rem;
+    padding: .45rem 0;
+    font-size: .92rem;
+    border-bottom: 1px solid var(--border);
+    line-height: 1.5;
+  }
+  .check-item:last-child { border-bottom: none; }
+  .check-icon { font-size: 1rem; flex-shrink: 0; margin-top: .1rem; }
+
+  /* ── Progress dots ───────────────────────────────────────────────── */
+  .progress-bar {
+    position: fixed;
+    bottom: 1.5rem;
+    right: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: .4rem;
+    z-index: 200;
+  }
+  .prog-dot {
+    width: 10px; height: 10px;
+    border-radius: 50%;
+    background: var(--border);
+    transition: background .3s;
+    cursor: pointer;
+  }
+  .prog-dot.done { background: var(--gold); }
+
+  /* ── Responsive ──────────────────────────────────────────────────── */
+  @media (max-width: 600px) {
+    main { padding: 1.5rem 1rem 4rem; }
+    .paragraph-card { padding: 1.2rem 1rem; }
+    .quiz-block { padding: 1.2rem 1rem; }
+    .formula { flex-direction: column; align-items: flex-start; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ── HEADER ─────────────────────────────────────────────────────── -->
+<header>
+  <div class="badge">Chapter 6 · Paragraph Writing</div>
+  <h1>Definition Paragraphs</h1>
+  <p>An interactive lesson built around the model paragraph "Courage"</p>
+</header>
+
+<!-- ── NAV ────────────────────────────────────────────────────────── -->
+<nav class="nav-strip" id="nav">
+  <a href="#s-intro">Intro</a>
+  <a href="#s-annotate">Annotate</a>
+  <a href="#s-structure">Structure</a>
+  <a href="#s-formula">Formula</a>
+  <a href="#s-vocab">Vocabulary</a>
+  <a href="#s-quiz">Quiz</a>
+  <a href="#s-write">Write</a>
+</nav>
+
+<main>
+
+<!-- ════════════════════════════════════════════════════════════════
+     SECTION 1 – INTRO
+═══════════════════════════════════════════════════════════════════ -->
+<section id="s-intro">
+  <div class="section-label">Section 1</div>
+  <h2>What Is a Definition Paragraph?</h2>
+
+  <div class="info-box">
+    <strong>Definition:</strong> A definition paragraph gives a clear, extended explanation of a word, concept, or custom. It goes beyond a simple dictionary entry by adding context, examples, and personal insight.
+  </div>
+
+  <p>Definition paragraphs are common in academic writing. You may be asked to define abstract terms like <em>love</em>, <em>courage</em>, or <em>happiness</em> — or subject-specific terms like "the Underground Railroad" or "a LAN."</p>
+
+  <p>Like all paragraphs you have studied, a definition paragraph has three parts:</p>
+
+  <div class="structure-grid" style="margin-top:.8rem">
+    <div class="struct-card topic">
+      <div class="s-label">Part 1</div>
+      <div class="s-title">Topic Sentence</div>
+      <p>States the term and gives the definition — the controlling idea.</p>
+    </div>
+    <div class="struct-card support">
+      <div class="s-label">Part 2</div>
+      <div class="s-title">Supporting Sentences</div>
+      <p>Give facts, examples, a process, or a description to explain the definition further.</p>
+    </div>
+    <div class="struct-card conclude">
+      <div class="s-label">Part 3</div>
+      <div class="s-title">Concluding Sentence</div>
+      <p>Explains why the topic is important, interesting, or unique.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════════════════════════
+     SECTION 2 – ANNOTATED PARAGRAPH
+═══════════════════════════════════════════════════════════════════ -->
+<section id="s-annotate">
+  <div class="section-label">Section 2</div>
+  <h2>Read & Annotate the Model</h2>
+
+  <p>Click any <strong>coloured sentence</strong> to learn its role in the paragraph. Use the legend to filter by role.</p>
+
+  <div class="legend" id="legend">
+    <div class="legend-item" data-role="topic" onclick="filterRole('topic',this)">
+      <div class="legend-dot dot-topic"></div> Topic sentence
+    </div>
+    <div class="legend-item" data-role="word-orig" onclick="filterRole('word-orig',this)">
+      <div class="legend-dot dot-word-orig"></div> Word origin
+    </div>
+    <div class="legend-item" data-role="support" onclick="filterRole('support',this)">
+      <div class="legend-dot dot-support"></div> Supporting idea
+    </div>
+    <div class="legend-item" data-role="example" onclick="filterRole('example',this)">
+      <div class="legend-dot dot-example"></div> Example
+    </div>
+    <div class="legend-item" data-role="conclude" onclick="filterRole('conclude',this)">
+      <div class="legend-dot dot-conclude"></div> Concluding sentence
+    </div>
+    <div class="legend-item" onclick="filterRole(null,this)" style="margin-left:auto">
+      ✕ Clear
+    </div>
+  </div>
+
+  <div class="paragraph-card">
+    <h3>Courage</h3>
+    <p id="para-text">
+      <span class="sent topic" data-role="topic"
+        data-tip="<b class='tt-role'>Topic Sentence</b>This is the definition — the controlling idea. It names the term (<em>courage</em>), gives its category (<em>a quality</em>), and states its distinguishing characteristic (<em>being brave in a dangerous or difficult situation</em>).">
+        ¹ Courage is the quality of being brave in a dangerous or difficult situation.
+      </span>
+      <span class="sent word-orig" data-role="word-orig"
+        data-tip="<b class='tt-role'>Word Origin</b>The writer enriches her definition by tracing the word back to the Latin <em>cor</em> meaning "heart." This is word knowledge — adding depth beyond a dictionary definition.">
+        ² The word <em>courage</em> comes from the Latin <em>cor</em>, meaning "heart."
+      </span>
+      <span class="sent support" data-role="support"
+        data-tip="<b class='tt-role'>Supporting Idea</b>This sentence uses an idiom — <em>have big hearts</em> — to further explain the concept. Idioms make writing vivid and natural.">
+        ³ Courageous people have big hearts.
+      </span>
+      <span class="sent support" data-role="support"
+        data-tip="<b class='tt-role'>Supporting Idea</b>This sentence adds another dimension: courage means going the distance for your beliefs <em>despite</em> risk. Notice the idiom <em>go the distance</em>.">
+        ⁴ They go the distance for what they believe in, despite the risks.
+      </span>
+      <span class="sent support" data-role="support"
+        data-tip="<b class='tt-role'>Transition to Examples</b>This sentence bridges the abstract definition to concrete examples. It signals the writer is about to illustrate the idea.">
+        ⁵ We all can think of courageous people from history.
+      </span>
+      <span class="sent example" data-role="example"
+        data-tip="<b class='tt-role'>Example — Historical Figure 1</b>Neil Armstrong is introduced as a famous example. Notice the appositive <em>American astronaut</em> adds information concisely.">
+        ⁶ Take American astronaut Neil Armstrong, for instance.
+      </span>
+      <span class="sent example" data-role="example"
+        data-tip="<b class='tt-role'>Example — Historical Figure 1 (continued)</b>This sentence gives specific details: the names of the missions and the historic achievement. Specific details make examples convincing.">
+        ⁷ He bravely faced life-threatening situations during the <em>Gemini 8</em> and <em>Apollo 11</em> space voyages and became the first human to walk on the moon.
+      </span>
+      <span class="sent example" data-role="example"
+        data-tip="<b class='tt-role'>Example — Historical Figure 2</b>Nelson Mandela is a second historical example. The appositive <em>the former president of South Africa</em> gives extra information about who he is.">
+        ⁸ Nelson Mandela, the former president of South Africa, also exhibited enormous courage.
+      </span>
+      <span class="sent example" data-role="example"
+        data-tip="<b class='tt-role'>Example — Historical Figure 2 (continued)</b>Notice the idiom <em>put everything on the line</em> — it vividly describes the magnitude of Mandela's sacrifice.">
+        ⁹ He put everything on the line to fight for racial equality in his home country.
+      </span>
+      <span class="sent support" data-role="support"
+        data-tip="<b class='tt-role'>Widening the Definition</b>The writer broadens the definition: courage is not only for famous people. This transition expands the paragraph's scope.">
+        ¹⁰ However, courage is not confined to famous people.
+      </span>
+      <span class="sent example" data-role="example"
+        data-tip="<b class='tt-role'>Example — Everyday People</b>A soldier and a firefighter are everyday examples of courage. The adjective clause <em>who goes into battle</em> and <em>who crawls into a collapsed building</em> define which people are being described.">
+        ¹¹ For example, a soldier who goes into battle shows courage. ¹² A firefighter who crawls into a collapsed building to help an injured person also shows courage.
+      </span>
+      <span class="sent support" data-role="support"
+        data-tip="<b class='tt-role'>Moving to Personal Life</b>The writer narrows focus again — from anonymous everyday heroes to people we personally know. This creates a personal connection for the reader.">
+        ¹³ Then there are the acts of bravery that take place in everyday life. ¹⁴ For instance, a shy person who confronts the fear of public speaking and gives a speech is courageous. ¹⁵ A teenager who resists peer pressure to smoke, drink, or try drugs is extremely brave. ¹⁶ We all have friends or family members who have shown courage.
+      </span>
+      <span class="sent example" data-role="example"
+        data-tip="<b class='tt-role'>Personal Example</b>The writer uses a personal anecdote about her friend Angela. Notice the adjective clause <em>who is terrified of flying</em> gives necessary information about Angela.">
+        ¹⁷ My friend Angela, who is terrified of flying, recently took her first airplane flight. ¹⁸ As she was about to walk onto the plane, she was trembling from head to toe, but she didn't allow herself to go to pieces. ¹⁹ She faced her fear and was glad she did.
+      </span>
+      <span class="sent conclude" data-role="conclude"
+        data-tip="<b class='tt-role'>Concluding Sentence</b>This sentence closes the paragraph with the writer's personal opinion using the idiom <em>in my book</em> (= in my opinion). It connects Angela back to the world's bravest people, giving the paragraph a satisfying circular structure.">
+        ²⁰ In my book, Angela has a lot in common with the bravest people in the world.
+      </span>
+    </p>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════════════════════════
+     SECTION 3 – STRUCTURE BREAKDOWN
+═══════════════════════════════════════════════════════════════════ -->
+<section id="s-structure">
+  <div class="section-label">Section 3</div>
+  <h2>Paragraph Structure Breakdown</h2>
+
+  <div class="structure-grid">
+    <div class="struct-card topic">
+      <div class="s-label">Topic Sentence</div>
+      <div class="s-title">Sentences 1</div>
+      <p>States the definition of <em>courage</em>: a quality of being brave in danger or difficulty.</p>
+    </div>
+    <div class="struct-card support">
+      <div class="s-label">Supporting — Word Origin</div>
+      <div class="s-title">Sentence 2</div>
+      <p>Traces the word back to Latin <em>cor</em> (heart) — enriches the definition.</p>
+    </div>
+    <div class="struct-card support">
+      <div class="s-label">Supporting — Expansion</div>
+      <div class="s-title">Sentences 3–5, 10, 13–16</div>
+      <p>Expands on what courage means using idioms and general statements. Moves from historical → everyday → personal.</p>
+    </div>
+    <div class="struct-card example">
+      <div class="s-label">Supporting — Examples</div>
+      <div class="s-title">Sentences 6–9, 11–12, 17–19</div>
+      <p>Three layers: historical heroes (Armstrong, Mandela), anonymous everyday heroes (soldier, firefighter), personal anecdote (Angela).</p>
+    </div>
+    <div class="struct-card conclude">
+      <div class="s-label">Concluding Sentence</div>
+      <div class="s-title">Sentence 20</div>
+      <p>Closes with personal opinion; links Angela to the bravest people in the world — a satisfying echo of sentence 5.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════════════════════════
+     SECTION 4 – TOPIC SENTENCE FORMULA
+═══════════════════════════════════════════════════════════════════ -->
+<section id="s-formula">
+  <div class="section-label">Section 4</div>
+  <h2>The Topic Sentence Formula</h2>
+
+  <p>A strong topic sentence for a definition paragraph gives <strong>three pieces of information</strong>:</p>
+
+  <div class="formula">
+    <span class="pill pill-term">Term / Concept</span>
+    <span class="plus">+</span>
+    <span class="pill pill-cat">Category or Group</span>
+    <span class="plus">+</span>
+    <span class="pill pill-dist">Distinguishing Characteristics</span>
+    <span class="arrow">→</span>
+    <span style="color:var(--muted); font-style:italic; font-size:.9rem">Topic sentence</span>
+  </div>
+
+  <div class="formula-example">
+    <strong>From the model:</strong><br>
+    <em>Courage</em> [term] is <em>the quality</em> [category] <em>of being brave in a dangerous or difficult situation</em> [distinguishing characteristics].
+  </div>
+
+  <div class="formula-example" style="margin-top:.6rem; border-left-color: var(--teal);">
+    <strong>Another example from Chapter 6:</strong><br>
+    <em>The Underground Railroad</em> [term] was <em>a secret network</em> [category] <em>that helped enslaved people in the United States escape from the South to freedom in the North during the mid-1800s</em> [distinguishing characteristics].
+  </div>
+
+  <div class="info-box" style="margin-top:1.2rem">
+    <strong>Writing Tip:</strong> Go beyond dictionary information. Include your personal knowledge and experience to make your definition vivid and memorable.
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════════════════════════
+     SECTION 5 – VOCABULARY
+═══════════════════════════════════════════════════════════════════ -->
+<section id="s-vocab">
+  <div class="section-label">Section 5</div>
+  <h2>Vocabulary: Idioms in "Courage"</h2>
+
+  <p>The writer uses <strong>idioms</strong> — phrases whose meaning differs from the literal words — to make her paragraph vivid. Click each card to reveal the meaning.</p>
+
+  <div class="vocab-grid" id="vocab-grid">
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════════════════════════
+     SECTION 6 – QUIZ
+═══════════════════════════════════════════════════════════════════ -->
+<section id="s-quiz">
+  <div class="section-label">Section 6</div>
+  <h2>Check Your Understanding</h2>
+  <p>Answer the questions below. Click an option to see instant feedback.</p>
+
+  <div id="quiz-container"></div>
+
+  <div class="score-display" id="score-display">
+    <div class="score-num" id="score-num">0 / 7</div>
+    <p id="score-msg">Keep practising — review the sections above and try again.</p>
+    <button class="reset-btn" onclick="resetQuiz()">Try Again</button>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════════════════════════
+     SECTION 7 – WRITE YOUR OWN
+═══════════════════════════════════════════════════════════════════ -->
+<section id="s-write">
+  <div class="section-label">Section 7</div>
+  <h2>Write Your Own Topic Sentence</h2>
+
+  <p>Choose one of the terms below and write a topic sentence for a definition paragraph. Use the formula: <strong>Term + Category + Distinguishing Characteristics</strong>.</p>
+
+  <div style="display:flex; flex-wrap:wrap; gap:.5rem; margin:.8rem 0 1.2rem;">
+    <span style="background:var(--cream); border:1px solid var(--border); padding:.3rem .8rem; border-radius:20px; font-size:.9rem; cursor:pointer" onclick="setTopic(this)" class="topic-chip">Freedom</span>
+    <span style="background:var(--cream); border:1px solid var(--border); padding:.3rem .8rem; border-radius:20px; font-size:.9rem; cursor:pointer" onclick="setTopic(this)" class="topic-chip">Friendship</span>
+    <span style="background:var(--cream); border:1px solid var(--border); padding:.3rem .8rem; border-radius:20px; font-size:.9rem; cursor:pointer" onclick="setTopic(this)" class="topic-chip">Happiness</span>
+    <span style="background:var(--cream); border:1px solid var(--border); padding:.3rem .8rem; border-radius:20px; font-size:.9rem; cursor:pointer" onclick="setTopic(this)" class="topic-chip">Kindness</span>
+    <span style="background:var(--cream); border:1px solid var(--border); padding:.3rem .8rem; border-radius:20px; font-size:.9rem; cursor:pointer" onclick="setTopic(this)" class="topic-chip">Loyalty</span>
+    <span style="background:var(--cream); border:1px solid var(--border); padding:.3rem .8rem; border-radius:20px; font-size:.9rem; cursor:pointer" onclick="setTopic(this)" class="topic-chip">Success</span>
+  </div>
+
+  <div class="writing-box">
+    <p id="write-prompt" style="font-style:italic; color:var(--muted); font-size:.95rem;">👆 Click a topic above, or write about any word, concept, or custom.</p>
+    <textarea id="student-input" placeholder="Write your topic sentence here…"></textarea>
+    <button class="check-btn" onclick="checkWriting()">Check My Sentence</button>
+    <div class="checklist" id="checklist"></div>
+  </div>
+</section>
+
+</main>
+
+<!-- ── Tooltip element ──────────────────────────────────────────── -->
+<div class="tooltip-box" id="tooltip"></div>
+
+<!-- ── Progress dots ───────────────────────────────────────────── -->
+<div class="progress-bar" id="progress-bar">
+  <div class="prog-dot" title="Intro"      onclick="location.href='#s-intro'"></div>
+  <div class="prog-dot" title="Annotate"   onclick="location.href='#s-annotate'"></div>
+  <div class="prog-dot" title="Structure"  onclick="location.href='#s-structure'"></div>
+  <div class="prog-dot" title="Formula"    onclick="location.href='#s-formula'"></div>
+  <div class="prog-dot" title="Vocabulary" onclick="location.href='#s-vocab'"></div>
+  <div class="prog-dot" title="Quiz"       onclick="location.href='#s-quiz'"></div>
+  <div class="prog-dot" title="Write"      onclick="location.href='#s-write'"></div>
+</div>
+
+<script>
+/* ══════════════════════════════════════════════════════════════════
+   ANNOTATION TOOLTIPS
+═══════════════════════════════════════════════════════════════════ */
+const tooltip = document.getElementById('tooltip');
+let activeRole = null;
+
+document.querySelectorAll('.sent').forEach(el => {
+  el.addEventListener('click', e => {
+    e.stopPropagation();
+    const role = el.dataset.role;
+    tooltip.innerHTML = el.dataset.tip;
+    tooltip.className = 'tooltip-box ' + role;
+    tooltip.style.display = 'block';
+
+    const rect = el.getBoundingClientRect();
+    let top = rect.bottom + 10 + window.scrollY;
+    let left = rect.left + window.scrollX;
+    if (left + 360 > window.innerWidth) left = window.innerWidth - 370;
+    tooltip.style.top = top + 'px';
+    tooltip.style.left = left + 'px';
+
+    document.querySelectorAll('.sent').forEach(s => s.classList.remove('active'));
+    el.classList.add('active');
+  });
+});
+
+document.addEventListener('click', () => {
+  tooltip.style.display = 'none';
+  document.querySelectorAll('.sent').forEach(s => s.classList.remove('active'));
+});
+
+function filterRole(role, btn) {
+  activeRole = role;
+  document.querySelectorAll('.legend-item').forEach(i => i.classList.remove('selected'));
+  if (btn) btn.classList.add('selected');
+  document.querySelectorAll('.sent').forEach(el => {
+    if (!role) { el.style.opacity = ''; }
+    else { el.style.opacity = el.dataset.role === role ? '1' : '0.25'; }
+  });
+}
+
+/* ══════════════════════════════════════════════════════════════════
+   VOCABULARY CARDS
+═══════════════════════════════════════════════════════════════════ */
+const idioms = [
+  { word: "go the distance",       pos: "idiom", def: "Finish or complete something fully, despite difficulty." },
+  { word: "have big hearts",       pos: "idiom", def: "Be very kind, generous, and caring." },
+  { word: "put everything on the line", pos: "idiom", def: "Risk everything that is important to you." },
+  { word: "from head to toe",      pos: "idiom", def: "All over someone's body; completely." },
+  { word: "go to pieces",          pos: "idiom", def: "Become unable to control your emotions or behaviour." },
+  { word: "in my book",            pos: "idiom", def: "In my opinion; according to my own judgment." },
+  { word: "confined to",           pos: "phrase", def: "Limited to; not found beyond a certain group or place." },
+  { word: "exhibit",               pos: "verb",  def: "Show or display (a quality or emotion) clearly." },
+];
+
+const grid = document.getElementById('vocab-grid');
+idioms.forEach(item => {
+  const card = document.createElement('div');
+  card.className = 'vocab-card';
+  card.innerHTML = `
+    <div class="vc-pos">${item.pos}</div>
+    <div class="vc-word">${item.word}</div>
+    <div class="vc-back">${item.def}</div>
+    <div class="flip-hint">Click to reveal meaning</div>
+  `;
+  card.addEventListener('click', () => card.classList.toggle('flipped'));
+  grid.appendChild(card);
+});
+
+/* ══════════════════════════════════════════════════════════════════
+   QUIZ
+═══════════════════════════════════════════════════════════════════ */
+const questions = [
+  {
+    q: 'What is the topic sentence of the \u201cCourage\u201d paragraph?',
+    opts: [
+      'We all can think of courageous people from history.',
+      'Courage is the quality of being brave in a dangerous or difficult situation.',
+      'In my book, Angela has a lot in common with the bravest people in the world.',
+      'Courageous people have big hearts.'
+    ],
+    correct: 1,
+    feedback: {
+      right: '\u2713 Correct! Sentence 1 names the term (courage), gives its category (a quality), and its distinguishing characteristic \u2014 exactly what a topic sentence for a definition paragraph must do.',
+      wrong: 'The topic sentence must define the term. Look for the sentence that names courage, classifies it as a type of thing, and explains what makes it unique.'
+    }
+  },
+  {
+    q: 'A definition paragraph\u2019s topic sentence should include three things. Which combination is correct?',
+    opts: [
+      'A hook + a transition + a conclusion',
+      'A topic + a category + distinguishing characteristics',
+      'An example + an idiom + a word origin',
+      'A thesis + supporting evidence + a counterargument'
+    ],
+    correct: 1,
+    feedback: {
+      right: '\u2713 Correct! Term/concept + category or group + distinguishing characteristics that set it apart from others in the same category.',
+      wrong: 'Review the formula in Section 4. A definition topic sentence identifies what something IS, what GROUP it belongs to, and what makes it DIFFERENT.'
+    }
+  },
+  {
+    q: 'In sentence 8 \u2014 \u201cNelson Mandela, the former president of South Africa, also exhibited enormous courage\u201d \u2014 what is \u201cthe former president of South Africa\u201d?',
+    opts: [
+      'An adjective clause',
+      'An adverb clause',
+      'An appositive',
+      'A topic sentence'
+    ],
+    correct: 2,
+    feedback: {
+      right: '\u2713 Correct! An appositive is a noun or noun phrase that renames another noun. Here it renames \u201cNelson Mandela\u201d and adds extra information \u2014 so it needs commas.',
+      wrong: 'It is not a clause (it has no verb). It is a noun phrase that renames \u201cNelson Mandela.\u201d This is called an appositive.'
+    }
+  },
+  {
+    q: 'What role does sentence 20 (\u201cIn my book, Angela has a lot in common with the bravest people in the world\u201d) play?',
+    opts: [
+      'It introduces a new example.',
+      'It is the topic sentence.',
+      'It is the concluding sentence.',
+      'It is a transition to a new paragraph.'
+    ],
+    correct: 2,
+    feedback: {
+      right: '\u2713 Correct! The concluding sentence closes the paragraph by telling the reader why the topic is important or interesting. Here it echoes sentence 5, giving the paragraph a circular structure.',
+      wrong: 'This is the last sentence of the paragraph. Concluding sentences explain why the topic matters or give a final thought \u2014 they do not introduce new ideas.'
+    }
+  },
+  {
+    q: 'The word \u201ccourage\u201d comes from the Latin word \u201ccor\u201d. What does \u201ccor\u201d mean?',
+    opts: ['Brave', 'Heart', 'Danger', 'Spirit'],
+    correct: 1,
+    feedback: {
+      right: '\u2713 Correct! \u201cCor\u201d means \u201cheart\u201d \u2014 which explains the idiom \u201chave big hearts\u201d and the idea that courageous people go the distance for what they believe in.',
+      wrong: 'Re-read sentence 2. The Latin root \u201ccor\u201d means \u201cheart\u201d \u2014 giving rise to both \u201ccourage\u201d and \u201ccordial.\u201d'
+    }
+  },
+  {
+    q: 'What does the idiom \u201cput everything on the line\u201d mean (sentence 9)?',
+    opts: [
+      'Write everything in a list',
+      'Stand in a queue',
+      'Risk everything that is important to you',
+      'Follow instructions carefully'
+    ],
+    correct: 2,
+    feedback: {
+      right: '\u2713 Correct! To \u201cput everything on the line\u201d means to risk all that matters to you \u2014 perfectly describing Mandela\u2019s sacrifice for racial equality.',
+      wrong: 'Idioms rarely mean what they literally say. \u201cPut on the line\u201d means to risk or gamble. If you put something on the line, you might lose it.'
+    }
+  },
+  {
+    q: 'Which of the following best describes the organisation of supporting sentences in \u201cCourage\u201d?',
+    opts: [
+      'Alphabetical order of examples',
+      'From most recent to oldest',
+      'From historical figures \u2192 everyday heroes \u2192 personal example',
+      'From least important to most important'
+    ],
+    correct: 2,
+    feedback: {
+      right: '\u2713 Correct! The writer moves from famous historical figures (Armstrong, Mandela) \u2192 anonymous everyday heroes (soldier, firefighter) \u2192 a personal friend (Angela). This creates a satisfying movement from public to private.',
+      wrong: 'Look at sentences 6\u201319. The examples move outward from history, then inward to everyday life, and finally to the writer\u2019s own personal experience.'
+    }
+  }
+];
+
+let answered = 0;
+let score = 0;
+
+function buildQuiz() {
+  const container = document.getElementById('quiz-container');
+  container.innerHTML = '';
+  answered = 0; score = 0;
+  document.getElementById('score-display').style.display = 'none';
+
+  questions.forEach((q, i) => {
+    const block = document.createElement('div');
+    block.className = 'quiz-block';
+    block.id = 'q' + i;
+    block.innerHTML = `
+      <div class="q-num">Question ${i+1} of ${questions.length}</div>
+      <div class="q-text">${q.q}</div>
+      <div class="options">
+        ${q.opts.map((opt, j) => `<button class="opt-btn" data-q="${i}" data-idx="${j}">${opt}</button>`).join('')}
+      </div>
+      <div class="feedback" id="fb${i}"></div>
+    `;
+    container.appendChild(block);
+  });
+
+  document.querySelectorAll('.opt-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const qi = +btn.dataset.q;
+      const idx = +btn.dataset.idx;
+      const q = questions[qi];
+      const fb = document.getElementById('fb' + qi);
+      const allBtns = document.querySelectorAll(`.opt-btn[data-q="${qi}"]`);
+
+      allBtns.forEach(b => b.disabled = true);
+      allBtns[q.correct].classList.add('correct');
+
+      if (idx === q.correct) {
+        score++;
+        fb.textContent = q.feedback.right;
+        fb.className = 'feedback correct show';
+      } else {
+        btn.classList.add('wrong');
+        fb.textContent = q.feedback.wrong;
+        fb.className = 'feedback wrong show';
+      }
+
+      answered++;
+      if (answered === questions.length) showScore();
+    });
+  });
+}
+
+function showScore() {
+  const disp = document.getElementById('score-display');
+  document.getElementById('score-num').textContent = score + ' / ' + questions.length;
+  const msg = score === questions.length ? "Perfect score! Excellent work." :
+              score >= 5 ? "Great job! Review any questions you missed." :
+              "Keep practising — review the sections above and try again.";
+  document.getElementById('score-msg').textContent = msg;
+  disp.style.display = 'block';
+  disp.scrollIntoView({ behavior: 'smooth', block: 'center' });
+}
+
+function resetQuiz() { buildQuiz(); }
+buildQuiz();
+
+/* ══════════════════════════════════════════════════════════════════
+   WRITING CHECKER
+═══════════════════════════════════════════════════════════════════ */
+function setTopic(el) {
+  document.querySelectorAll('.topic-chip').forEach(c => c.style.background = 'var(--cream)');
+  el.style.background = 'var(--gold-lt)';
+  document.getElementById('write-prompt').textContent = 'Write a topic sentence defining "' + el.textContent + '" using the formula.';
+  document.getElementById('student-input').placeholder = el.textContent + ' is …';
+  document.getElementById('student-input').focus();
+  document.getElementById('checklist').className = 'checklist';
+}
+
+function checkWriting() {
+  const text = document.getElementById('student-input').value.trim();
+  const cl = document.getElementById('checklist');
+
+  if (!text) { alert('Please write a sentence first.'); return; }
+
+  const checks = [
+    {
+      label: 'Does it name the term being defined?',
+      pass: text.length > 10,
+      tip: 'Your sentence should start with or clearly include the word/concept you are defining.'
+    },
+    {
+      label: 'Does it include a category word (e.g. \u201ca quality\u201d, \u201ca person who\u201d, \u201ca feeling\u201d, \u201ca custom\u201d)?',
+      pass: /\b(a |an |the )(quality|feeling|state|emotion|person|place|event|custom|practice|concept|idea|process|system|type|kind|form|act|action|way|ability|skill)\b/i.test(text),
+      tip: 'Try adding a category: \u201cHappiness is a feeling that\u2026\u201d or \u201cLoyalty is a quality that\u2026\u201d'
+    },
+    {
+      label: 'Does it include a distinguishing characteristic (what makes it different/special)?',
+      pass: text.length > 30 && (text.includes(' that ') || text.includes(' which ') || text.includes(' who ') || text.includes(' of ') || text.includes(' when ') || text.includes(' where ')),
+      tip: 'Add \u201cthat\u201d, \u201cwhich\u201d, or \u201cof\u201d to explain what distinguishes this concept from others in the same category.'
+    },
+    {
+      label: 'Is it a complete sentence (capital letter, full stop)?',
+      pass: /^[A-Z]/.test(text) && /[.!?]$/.test(text),
+      tip: 'Remember: start with a capital letter and end with a full stop.'
+    },
+    {
+      label: 'Is it one sentence (not two sentences joined without punctuation)?',
+      pass: (text.match(/[.!?]/g) || []).length <= 2,
+      tip: 'Keep your topic sentence as a single, well-crafted sentence.'
+    }
+  ];
+
+  cl.innerHTML = checks.map(c => `
+    <div class="check-item">
+      <span class="check-icon">${c.pass ? '✅' : '⚠️'}</span>
+      <span><strong>${c.label}</strong>${!c.pass ? '<br><em style="color:var(--muted);font-size:.88rem">' + c.tip + '</em>' : ''}</span>
+    </div>
+  `).join('');
+
+  cl.className = 'checklist show';
+}
+
+/* ══════════════════════════════════════════════════════════════════
+   PROGRESS DOTS & NAV HIGHLIGHT
+═══════════════════════════════════════════════════════════════════ */
+const sections = ['s-intro','s-annotate','s-structure','s-formula','s-vocab','s-quiz','s-write'];
+const dots = document.querySelectorAll('.prog-dot');
+const navLinks = document.querySelectorAll('.nav-strip a');
+const visited = new Set();
+
+const obs = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      const id = entry.target.id;
+      visited.add(id);
+      const i = sections.indexOf(id);
+      if (i >= 0) {
+        dots.forEach((d,j) => d.classList.toggle('done', visited.has(sections[j])));
+        navLinks.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + id));
+      }
+    }
+  });
+}, { threshold: 0.25 });
+
+sections.forEach(id => {
+  const el = document.getElementById(id);
+  if (el) obs.observe(el);
+});
+</script>
+</body>
+</html>
